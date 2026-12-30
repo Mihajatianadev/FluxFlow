@@ -64,6 +64,24 @@ Le résultat est dans `build\FluxFlow`. Si votre JDK n'est pas trouvé, indiquez
 
 FluxFlow n'écoute que sur votre poste (`127.0.0.1`) et ses réglages sont dans `%APPDATA%\FluxFlow`. Les mots de passe saisis pour la base ne sont pas enregistrés dans FluxFlow ; un projet généré garde le sien dans un fichier de configuration ignoré par Git.
 
+## Version 0.2.0 : outils de compilation
+
+| Outil | Version |
+|---|---|
+| Java (Oracle JDK, avec `jpackage`) | 21.0.12.1 LTS (build 21.0.12.1+1-LTS-4) |
+| Apache Maven | 3.9.16 |
+| Node.js / npm | 24.21.0 / 11.19.0 |
+| Svelte | 5.64.0 |
+| Vite | 8.4.6 |
+
+Empreinte SHA-256 de `FluxFlow-windows.zip` :
+
+```
+6fd2525b2dd958a1e5c49a134681f91c9c70e2bc8990588827723168ff9a4fcf
+```
+
+Pour vérifier votre téléchargement, dans PowerShell : `Get-FileHash FluxFlow-windows.zip`.
+
 ## Publier une nouvelle version
 
 ```bash
