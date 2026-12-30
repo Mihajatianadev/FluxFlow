@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projet FluxFlow</title>
+</head>
+<body>
+<th:block th:replace="~{entete :: haut}"></th:block>
+<main>
+<h1>Connexion</h1>
+<form method="post" action="/connexion">
+    <input type="hidden" name="jeton" th:value="${jeton}">
+    <label>Identifiant</label><input name="identifiant" required autofocus>
+    <label>Mot de passe</label><input type="password" name="mot_de_passe" required>
+    <p><button>Se connecter</button></p>
+</form>
+<p th:if="${inscription}"><a href="/inscription">Créer un compte</a></p>
+</main>
+</body>
+</html>

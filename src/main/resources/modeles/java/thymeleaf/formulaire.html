@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projet FluxFlow</title>
+</head>
+<body>
+<th:block th:replace="~{entete :: haut}"></th:block>
+<main>
+<h1 th:text="|${id == null ? 'Ajouter' : 'Modifier'} : ${route}|"></h1>
+<form method="post" th:action="${id == null} ? |/${route}| : |/${route}/${id}|">
+    <input type="hidden" name="jeton" th:value="${jeton}">
+    <th:block th:each="c : ${champs}">
+        <label th:text="${c.nom}"></label>
+        <input th:if="${c.type == 'booleen'}" type="checkbox" th:name="${c.nom}" value="1" th:checked="${valeurs[c.nom] == &quot;1&quot;}">
+        <textarea th:if="${c.type == 'long'}" th:name="${c.nom}" rows="5" th:required="${c.obligatoire}" th:text="${valeurs[c.nom]}"></textarea>
+        <select th:if="${c.type == 'choix'}" th:name="${c.nom}" th:required="${c.obligatoire}">
+            <option value="">— choisir —</option>
+            <option th:each="o : ${choix[c.nom]}" th:value="${o.key}" th:text="${o.value}" th:selected="${o.key == valeurs[c.nom]}"></option>
+        </select>
+        <input th:if="${c.type != 'booleen' and c.type != 'long' and c.type != 'choix'}"
+               th:type="${c.type == 'date' ? 'date' : (c.type == 'dateheure' ? 'datetime-local' : 'text')}"
+               th:name="${c.nom}" th:value="${valeurs[c.nom]}" th:required="${c.obligatoire}">
+    </th:block>
+    <fieldset th:each="lien : ${liens}">
+        <legend th:text="${lien.cible}"></legend>
+        <label th:each="o : ${choix[lien.nom]}">
+            <input type="checkbox" th:name="${lien.nom}" th:value="${o.key}" th:checked="${coches[lien.nom].contains(o.key)}">
+            <span th:text="${o.value}"></span>
+        </label>
+    </fieldset>
+    <p><button>Enregistrer</button> <a th:href="|/${route}|">Annuler</a></p>
+</form>
+</main>
+</body>
+</html>

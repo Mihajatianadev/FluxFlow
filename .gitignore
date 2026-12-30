@@ -1,0 +1,9 @@
+# Produits par la compilation
+target/
+build/
+interface/node_modules/
+src/main/resources/web/
+
+# Restent sur le poste : ancienne interface, et maquette (contenu personnel)
+ancienne-interface/
+figma-plugin/

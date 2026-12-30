@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projet FluxFlow</title>
+</head>
+<body>
+<th:block th:replace="~{entete :: haut}"></th:block>
+<main>
+<h1>Accueil</h1>
+<ul><li th:each="t : ${tables}"><a th:href="|/${t}|" th:text="${t}"></a></li></ul>
+</main>
+</body>
+</html>

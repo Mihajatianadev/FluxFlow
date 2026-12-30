@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="haut">
+    <style>/*STYLE*/</style>
+    <nav>
+        <a href="/">Accueil</a>
+        <a th:each="t : ${tables}" th:href="|/${t}|" th:text="${t}"></a>
+        <form method="post" action="/deconnexion" th:if="${utilisateur != null}">
+            <input type="hidden" name="jeton" th:value="${jeton}">
+            <button th:text="|Déconnexion (${utilisateur})|"></button>
+        </form>
+    </nav>
+    <p class="ok" th:if="${message != null}" th:text="${message}"></p>
+    <p class="erreur" th:if="${erreur != null}" th:text="${erreur}"></p>
+    <p class="erreur" th:each="e : ${erreurs}" th:text="${e}"></p>
+</th:block>
+</body>
+</html>

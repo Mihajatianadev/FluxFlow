@@ -1,0 +1,31 @@
+# Un « tag » v1.2.3 poussé sur GitHub construit FluxFlow et publie le zip à télécharger.
+name: Publier une version
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Construire FluxFlow.exe
+        shell: cmd
+        run: |
+          set "DEVFLOW_JDK=%JAVA_HOME%"
+          call construire.bat
+      - name: Publier le zip
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Compress-Archive -Path build/FluxFlow -DestinationPath FluxFlow-windows.zip
+          gh release create $env:GITHUB_REF_NAME FluxFlow-windows.zip --title "FluxFlow $env:GITHUB_REF_NAME" --generate-notes

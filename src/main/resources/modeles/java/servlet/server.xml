@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Modèle : lancer.ps1 remplace __PORT__ et écrit server.xml. Écoute sur ce poste seulement. -->
+<Server port="-1">
+  <Service name="Catalina">
+    <Connector port="__PORT__" address="127.0.0.1" protocol="HTTP/1.1" URIEncoding="UTF-8"/>
+    <Engine name="Catalina" defaultHost="localhost">
+      <Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="false"/>
+    </Engine>
+  </Service>
+</Server>

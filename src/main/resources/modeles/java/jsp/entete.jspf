@@ -1,0 +1,24 @@
+<%@ page pageEncoding="UTF-8" %>
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projet FluxFlow</title>
+    <style>/*STYLE*/</style>
+</head>
+<body>
+<nav>
+    <a href="${pageContext.request.contextPath}/">Accueil</a>
+    <c:forEach var="t" items="${tables}"><a href="${pageContext.request.contextPath}/${t}">${t}</a></c:forEach>
+    <c:if test="${not empty utilisateur}">
+        <form method="post" action="${pageContext.request.contextPath}/deconnexion">
+            <input type="hidden" name="jeton" value="${jeton}">
+            <button>Déconnexion (<c:out value="${utilisateur}"/>)</button>
+        </form>
+    </c:if>
+</nav>
+<main>
+<c:if test="${not empty message}"><p class="ok"><c:out value="${message}"/></p></c:if>
+<c:if test="${not empty erreur}"><p class="erreur"><c:out value="${erreur}"/></p></c:if>
+<c:forEach var="e" items="${erreurs}"><p class="erreur"><c:out value="${e}"/></p></c:forEach>

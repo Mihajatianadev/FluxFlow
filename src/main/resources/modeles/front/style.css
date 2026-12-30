@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #f9fafb; }
+nav { background: #1f2937; padding: 12px 24px; display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { color: #fff; cursor: pointer; }
+nav button { margin-left: auto; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+label { display: block; margin: 12px 0 4px; font-weight: 600; }
+input:not([type=checkbox]), select, textarea { width: 100%; box-sizing: border-box; padding: 8px; }
+fieldset label { font-weight: 400; margin: 4px 0; }
+button { padding: 7px 14px; cursor: pointer; margin-right: 6px; }
+.ok { color: #15803d; }
+.erreur { color: #b91c1c; }

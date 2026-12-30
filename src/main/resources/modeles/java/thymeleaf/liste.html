@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projet FluxFlow</title>
+</head>
+<body>
+<th:block th:replace="~{entete :: haut}"></th:block>
+<main>
+<h1 th:text="${route}"></h1>
+<p><a th:href="|/${route}/nouveau|">Ajouter</a></p>
+<table>
+    <tr><th>id</th><th th:each="c : ${champs}" th:text="${c.nom}"></th><th>Actions</th></tr>
+    <tr th:each="l : ${lignes}">
+        <td th:text="${l['id']}"></td>
+        <td th:each="c : ${champs}" th:text="${l[c.nom]}"></td>
+        <td>
+            <a th:href="|/${route}/${l['id']}/modifier|">Modifier</a>
+            <form class="ligne" method="post" th:action="|/${route}/${l['id']}/supprimer|"
+                  onsubmit="return confirm('Supprimer cette ligne ?')">
+                <input type="hidden" name="jeton" th:value="${jeton}">
+                <button>Supprimer</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<th:block th:if="${pages > 1}">
+    <a th:each="n : ${#numbers.sequence(1, pages)}" th:href="|/${route}?page=${n}|" th:text="|${n} |"></a>
+</th:block>
+</main>
+</body>
+</html>

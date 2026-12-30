@@ -1,0 +1,52 @@
+/* Direction artistique flux : couleurs, polices et arrondis repris de la maquette. */
+@font-face { font-family: 'Urbanist'; src: url('./urbanist.ttf'); font-weight: 100 900; }
+@font-face { font-family: 'Titres'; font-weight: 700; src: local('Helvetica Now Display Bold'), local('HelveticaNowDisplay-Bold'); }
+@font-face { font-family: 'Titres'; font-weight: 800; src: local('Helvetica Now Display ExtraBold'), local('HelveticaNowDisplay-ExtraBold'); }
+
+:root {
+  --citron: #cdf22b; --bleu: #1e45fb; --nuit: #0e1330; --creme: #fffaee;
+  --jaune: #f8df55; --rose: #ff9ad0; --corail: #ff7a3d;
+  --fond: #fffaee; --surface: #f4ecd6; --texte: #0e1330; --doux: #555b78; --ligne: rgba(14, 19, 48, .16);
+  --titres: 'Titres', 'Switzer', 'Urbanist', system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme='sombre'] {
+  --fond: #0b0e24; --surface: #151a3a; --texte: #fffaee; --doux: #a3a8c6; --ligne: rgba(255, 250, 238, .18);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { background: var(--fond); color: var(--texte); font: 500 16px/1.45 'Urbanist', system-ui, sans-serif; height: 100vh; overflow: hidden; }
+h1, h2, h3 { font-family: var(--titres); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+h2 { font-size: 26px; }
+h3 { font-size: 19px; letter-spacing: -.02em; }
+p.aide { color: var(--doux); }
+
+button { font: 700 15px/1 var(--titres); border: 2px solid var(--ligne); background: transparent; color: var(--texte); padding: 12px 20px; cursor: pointer; transition: transform .12s, background .12s; }
+button:hover:not(:disabled) { transform: translateY(-1px); }
+button:disabled { opacity: .45; cursor: default; }
+button.principal { background: var(--citron); border-color: var(--citron); color: var(--nuit); padding: 15px 28px; font-size: 17px; }
+button.bleu { background: var(--bleu); border-color: var(--bleu); color: var(--creme); }
+button.petit { padding: 8px 14px; font-size: 13px; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+
+input[type='text'], input[type='password'], input:not([type]), select { font: 500 15px 'Urbanist', sans-serif; color: var(--texte); background: var(--fond); border: 2px solid var(--ligne); padding: 11px 16px; width: 100%; min-width: 0; }
+/* Angles droits partout : les cases à cocher de Edge sont arrondies, on les redessine. */
+input[type='checkbox'] { appearance: none; flex: none; width: 20px; height: 20px; border: 2px solid var(--doux); background: var(--fond); cursor: pointer; display: inline-grid; place-content: center; }
+input[type='checkbox']:checked { background: var(--bleu); border-color: var(--bleu); }
+input[type='checkbox']:checked::after { content: ''; width: 5px; height: 10px; border: solid var(--creme); border-width: 0 3px 3px 0; transform: translateY(-1px) rotate(45deg); }
+input[type='checkbox']:disabled { opacity: .4; }
+label.champ { display: flex; flex-direction: column; gap: 6px; font-weight: 700; min-width: 0; }
+.ligne { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.ligne > label.champ { flex: 1 1 200px; }
+.bloc { background: var(--surface); padding: 26px; display: flex; flex-direction: column; gap: 16px; }
+
+.puces { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--fond); padding: 5px; align-self: flex-start; }
+.puces button { border: 0; padding: 10px 18px; }
+.puces button.actif { background: var(--nuit); color: var(--creme); }
+:root[data-theme='sombre'] .puces button.actif { background: var(--creme); color: var(--nuit); }
+
+pre { font: 13px/1.6 Consolas, monospace; white-space: pre-wrap; word-break: break-word; background: var(--nuit); color: var(--creme); padding: 20px; overflow: auto; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--ligne); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
